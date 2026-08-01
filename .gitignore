@@ -1,0 +1,13 @@
+data/chr9.fa
+data/*.fa
+data/*.bed
+data/*.bed.gz
+data/encRegTfbsClusteredWithCells.hg38.bed
+data/ctcf_peaks_all.bed
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+data/wget-log
+notebooks/untitled.txt
+data/*.fai
