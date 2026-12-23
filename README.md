@@ -1,5 +1,9 @@
 # CTCF Motif Rediscovery Project
 
+**Author:** Muhammad Taha Sultan — BS Bioinformatics, Quaid-i-Azam University, Islamabad  
+[Website](https://muhammadtahasultan020.github.io) · [GitHub profile](https://github.com/MuhammadTahaSultan020)
+
+
 This is a project where I tried to build a CNN completely from scratch to see if it could rediscover the real CTCF transcription factor binding motif — starting from a single hand-coded neuron all the way up to a PyTorch model tested on real ChIP-seq data.
 
 ## What I did
@@ -19,7 +23,6 @@ I went phase by phase:
 - `src/` — the code for each phase
 - `data/` — datasets and motif files I generated (the big genome files aren't included here, they're in .gitignore since they're too large for GitHub)
 - `results/` — plots
-- `reports/` — the write-up for each phase, plus one final compiled report
 
 ## Setup
 
@@ -31,6 +34,31 @@ pip install numpy torch matplotlib jupyter biopython pyjaspar
 conda install -c bioconda -c conda-forge bedtools -y
 ```
 
-## About
+## Results summary
 
-Taha Khan, BS Bioinformatics (2nd year), QAU Islamabad
+| Stage | Result |
+|---|---|
+| Single neuron (NumPy, from scratch) | ~61–62% accuracy |
+| Convolutional filter (from scratch) | 97.75% accuracy; learned filter matched the real CTCF motif at 19/19 positions |
+| PyTorch CNN rebuild | 97.87% accuracy (seed-sensitive) |
+| SP1 generalization test | Same approach worked on a second transcription factor |
+| Real ENCODE ChIP-seq sites (500, human chr9) | ~60% recognized, despite training only on synthetic data |
+
+## How to run
+
+Run the phase scripts in order from the repository root:
+
+```bash
+python src/phase1_jaspar_motif.py
+python src/phase2_synthetic_data.py
+python src/phase3_single_neuron.py
+python src/phase4_conv_filter.py
+python src/phase5_pytorch_cnn.py
+python src/phase6_sp1_generalization.py
+python src/phase7_real_validation.py
+python src/phase8_metrics.py
+```
+
+---
+
+Part of the bioinformatics portfolio of **Muhammad Taha Sultan** (BS Bioinformatics, Quaid-i-Azam University, Islamabad). More projects: [https://muhammadtahasultan020.github.io](https://muhammadtahasultan020.github.io) · [github.com/MuhammadTahaSultan020](https://github.com/MuhammadTahaSultan020)
