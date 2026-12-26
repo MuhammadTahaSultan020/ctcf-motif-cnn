@@ -14,9 +14,9 @@ I went phase by phase:
 2. Generated synthetic DNA sequences with the motif hidden in them
 3. Built a single neuron from scratch in NumPy — this capped out around 61-62% accuracy, which taught me a single neuron just can't capture a positional pattern like a motif
 4. Built a convolutional filter from scratch instead — accuracy jumped to 97.75%, and the filter's learned pattern matched the real CTCF motif exactly (19/19 positions)
-5. Rebuilt the same thing in PyTorch and got basically the same result (97.87%), though I noticed the result depended a lot on random seed, which was an interesting thing to run into and figure out
+5. Rebuilt the same thing in PyTorch and got basically the same result (97.87%), though the result depended a lot on random seed — 97.87% is the best of eight seeds evaluated on the test set, so read it as a best-seed result, not expected performance from an arbitrary seed
 6. Tried the same approach on a different transcription factor (SP1) to check it wasn't a fluke — worked there too
-7. Finally tested the model on 500 real CTCF binding sites from actual human chromosome 9 data (from ENCODE), and it correctly recognized about 60% of them, even though it was only ever trained on synthetic data
+7. Finally tested the model on 500 real CTCF binding sites from actual human chromosome 9 data (from ENCODE), and at a 0.5 threshold it detected 299/500 sites (59.8% recall), while 92/500 negative-control regions also scored positive (18.4% false-positive rate; 76.5% precision; AUC 0.77), even though it was only ever trained on synthetic data
 
 ## Folders
 
@@ -30,7 +30,7 @@ I went phase by phase:
 ```
 conda create -n ctcf python=3.11 -y
 conda activate ctcf
-pip install numpy torch matplotlib jupyter biopython pyjaspar
+pip install numpy torch matplotlib scikit-learn pyjaspar
 conda install -c bioconda -c conda-forge bedtools -y
 ```
 
@@ -42,9 +42,11 @@ conda install -c bioconda -c conda-forge bedtools -y
 | Convolutional filter (from scratch) | 97.75% accuracy; learned filter matched the real CTCF motif at 19/19 positions |
 | PyTorch CNN rebuild | 97.87% accuracy (seed-sensitive) |
 | SP1 generalization test | Same approach worked on a second transcription factor |
-| Real ENCODE ChIP-seq sites (500, human chr9) | ~60% recognized, despite training only on synthetic data |
+| Real ENCODE ChIP-seq sites (500, human chr9) | 59.8% recall, 18.4% FPR, AUC 0.77, despite training only on synthetic data |
 
 ## How to run
+
+Phases 1–6 can be rerun from the committed scripts. Phases 7–8 additionally require the chromosome 9 genome, ENCODE CTCF peak file, and extracted positive/negative-control FASTA files, which are not included in this repository.
 
 Run the phase scripts in order from the repository root:
 
