@@ -1,0 +1,16 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install light dependencies
+        run: pip install numpy pandas pytest
+      - name: Compile scripts and run smoke tests
+        run: |
+          python -m py_compile src/common.py src/regenerate_data.py src/phase5_pytorch_cnn.py src/phase6_sp1_generalization.py src/download_encode.py src/phase7_real_validation.py src/phase8_metrics.py
+          python -m pytest tests/ -q

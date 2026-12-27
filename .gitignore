@@ -1,13 +1,10 @@
-data/chr9.fa
-data/*.fa
-data/*.bed
-data/*.bed.gz
-data/encRegTfbsClusteredWithCells.hg38.bed
-data/ctcf_peaks_all.bed
+# Regenerable synthetic datasets (python src/regenerate_data.py)
+data/*_synthetic_X.npy
+data/*_synthetic_y.npy
+# Downloaded genome / peak files (python src/download_encode.py)
+data/chr9.fa.gz
+data/ENCFF843VHC.bed.gz
+data/ctcf_real_sequences.fa
+data/negative_control_sequences.fa
 __pycache__/
 *.pyc
-.ipynb_checkpoints/
-notebooks/.ipynb_checkpoints/
-data/wget-log
-notebooks/untitled.txt
-data/*.fai

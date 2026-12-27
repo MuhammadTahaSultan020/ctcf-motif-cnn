@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "CTCF Motif Rediscovery with a One-Filter CNN"
+authors:
+  - family-names: "Sultan"
+    given-names: "Muhammad Taha"
+    orcid: "https://orcid.org/0009-0004-8849-6334"
+    affiliation: "BS Bioinformatics, Quaid-i-Azam University, Islamabad"
+repository-code: "https://github.com/MuhammadTahaSultan020/ctcf-motif-cnn"
+license: MIT

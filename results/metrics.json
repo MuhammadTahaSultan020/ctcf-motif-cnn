@@ -1,0 +1,50 @@
+{
+  "phase3_single_neuron_test_accuracy": 0.615,
+  "phase3_single_neuron_tuned_test_accuracy": 0.5825,
+  "phase4_conv_filter_test_accuracy": 0.9775,
+  "phase4_consensus_matches": "19/19",
+  "ctcf_pytorch": {
+    "val_mean": 0.951171875,
+    "val_sd": 0.029228708163619405,
+    "test_mean": 0.9457812458276749,
+    "test_sd": 0.03749963597564486,
+    "selected_seed": 13,
+    "selected_val_accuracy": 0.9781249761581421,
+    "selected_test_accuracy": 0.9775000214576721
+  },
+  "sp1_pytorch": {
+    "val_mean": 0.7212890684604645,
+    "val_sd": 0.01575697738244845,
+    "test_mean": 0.7182812541723251,
+    "test_sd": 0.013561002195649726,
+    "selected_seed": 21,
+    "selected_val_accuracy": 0.737500011920929,
+    "selected_test_accuracy": 0.7300000190734863
+  },
+  "encode_chr9_selected_seed": {
+    "seed": 13,
+    "tp": 279,
+    "fp": 11,
+    "recall": 0.558,
+    "fpr": 0.022,
+    "precision": 0.9620689655172414,
+    "f1": 0.7063291139240506,
+    "auc": 0.9186360000000001
+  },
+  "encode_chr9_all_seeds": {
+    "recall_mean": 0.59375,
+    "recall_sd": 0.02533067028609502,
+    "auc_mean": 0.9129145000000001,
+    "auc_sd": 0.02155661462289475
+  },
+  "historical_phase8_long_window": {
+    "tp": 299,
+    "fp": 92,
+    "n_pos": 500,
+    "n_neg": 500,
+    "recall": 0.598,
+    "fpr": 0.184,
+    "precision": 0.7647,
+    "auc": 0.7725
+  }
+}
